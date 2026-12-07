@@ -1,0 +1,16 @@
+policy_name: experiments.robotwin.policy
+task_name: click_alarmclock
+task_config: demo_clean
+ckpt_setting: KIWI
+instruction_type: unseen
+seed: 0
+
+checkpoint: null
+norm_stats: configs/norm_stats.json
+unnorm_key: robotwin_all_eef
+image_size: 256
+device: cuda
+dtype: bfloat16
+routing: kip
+world_steps: 32
+measure_latency: false

@@ -1,0 +1,4 @@
+A key interaction is a segment that requires fine control or monitoring for contact or manipulation.
+It includes contact or alignment immediately preceding contact or manipulation, grasp establishment, constrained manipulation, handover, controlled release, and active stabilization.
+Free-space approach, retreat, idle motion, transport, and alignment without imminent contact or manipulation are non-key.
+Ordinary lifting or translation after grasp establishment is non-key unless active stabilization or contact-dependent control is required.

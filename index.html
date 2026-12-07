@@ -7,7 +7,7 @@
   <meta name="description" content="KIWI — an adaptive robot policy with key-interval world imagination.">
   <link rel="icon" type="image/png" href="assets/kiwi-icon.png">
   <title>KIWI</title>
-  <script type="module" src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"></script>
+  <script type="module" src="https://unpkg.com/@dotlottie/player-component/dist/dotlottie-player.mjs"></script>
   <style>
     :root {
       --ink: #f2f2df;
@@ -411,6 +411,7 @@
       letter-spacing: -.01em;
     }
     .paper-card p { font-size: .92rem; line-height: 1.6; }
+    .code-link { color: inherit; font-weight: 650; text-underline-offset: .2em; }
     .paper-metrics {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -551,6 +552,7 @@
       <div class="paper-column">
         <section class="paper-section" id="overview">
           <h2>Overview</h2>
+          <p><a class="code-link" href="https://github.com/Rvosuke/kiwi">Code on GitHub</a></p>
           <div class="paper-metrics" id="results" role="group" aria-label="Results">
             <div class="paper-metric"><strong>68.20%</strong><span>RoboTwin 2.0 average success</span></div>
             <div class="paper-metric"><strong>55.0%</strong><span>Reduction in additional latency</span></div>
@@ -558,7 +560,7 @@
           </div>
           <p>Reliable robot manipulation requires policies to convert visual observations and language instructions into closed-loop actions in dynamic scenes and during object interactions. Predictive computation can be expensive to repeat throughout a rollout, and its utility may vary across execution stages. KIWI decides whether to use world imagination for each action chunk prediction, routing the policy between a direct-action path and a future-conditioned path.</p>
           <video class="paper-video" controls playsinline preload="metadata" poster="assets/KIWI-supplementary-poster.png">
-            <source src="assets/KIWI-supplementary-v13.mp4" type="video/mp4">
+            <source src="assets/KIWI-supplementary.mp4" type="video/mp4">
           </video>
         </section>
 

@@ -1,0 +1,29 @@
+name: kiwi-da3
+channels:
+  - conda-forge
+dependencies:
+  - python
+  - libgl
+  - ffmpeg
+  - pip
+  - pip:
+      - torch
+      - torchvision
+      - xformers
+      - numpy
+      - h5py
+      - pyarrow
+      - huggingface_hub
+      - PyYAML
+      - safetensors
+      - numba
+      - scikit-learn
+      - scipy
+      - pypose
+      - faiss-cpu
+      - pandas
+      - prettytable
+      - einops
+      - matplotlib
+      - rich
+      - tqdm

@@ -1,0 +1,7 @@
+Scorer Prompt
+
+{{INTERACTION DEFINITION}}
+
+Use the task instruction and four RGB observations to decide whether the next action chunk needs the World Expert. The source rate is 50 Hz and the chunk contains 32 future steps. Give more weight to the middle and late part of the horizon. Choose ON while the robot approaches, initiates, or performs fine contact or alignment. Choose OFF while it remains in coarse free-space motion or leaves contact for free space. The decision should follow the observed task state rather than a target activation rate.
+
+Return the decision using the response schema supplied by the caller.

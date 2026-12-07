@@ -1,0 +1,29 @@
+name: kiwi-train
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python
+  - pip
+  - ffmpeg
+  - pip:
+      - torch
+      - torchvision
+      - torchcodec
+      - packaging
+      - psutil
+      - ninja
+      - transformers
+      - accelerate
+      - diffusers
+      - datasets
+      - numpy
+      - wandb
+      - tabulate
+      - "lerobot[dataset]"
+      - h5py
+      - qwen-vl-utils
+      - jsonschema
+      - openai
+      - addict

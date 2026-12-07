@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+/.cache/
+/checkpoints/
+/configs/robotwin_seen_instruction.json
+/datasets/
+/output/
+/outputs/
+/runs/
+/wandb/
+.conda/

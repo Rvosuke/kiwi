@@ -1,0 +1,54 @@
+# DexJoCo rand_obj, 32 examples per GPU x 8 GPUs = batch 256.
+train_datasets: dexjoco_multitask
+eval_dataset: dexjoco_multitask
+dataset_root_dir: datasets/DexJoCo-LeRobot/dexjoco_lerobot_datasets
+norm_stats_path: configs/norm_stats.json
+unnorm_key: dexjoco_multitask_rand_obj
+key_interval_sidecar_root: datasets/KIWI-labels/dexjoco/sidecars
+
+training_mode: image_action_depth_flow
+vae_id: checkpoints/sana-600m-64ch
+noise_scheduler_id: checkpoints/sana-600m-64ch
+scheduler_id: checkpoints/sana-600m-64ch
+mllm_id: checkpoints/rynnbrain-2b
+diffusion_model_id: checkpoints/sana-600m-64ch
+target_image_size: 512
+primary_image_size: 256
+auxiliary_image_size: 256
+max_action_dim: 44
+max_state_dim: 46
+chunk_size: 32
+modules_to_freeze:
+- vae
+diffusion_model_cfg:
+  num_layers: 28
+  cross_attention_dim: 2048
+  input_embedding_dim: 1152
+  attention_head_dim: 32
+  num_attention_heads: 36
+  output_dim: 1152
+  interleave_self_attention: true
+  norm_type: norm
+  dropout: 0.0
+  final_dropout: false
+  positional_embeddings: null
+keyframe_head_enabled: true
+keyframe_loss_weight: 0.005
+keyframe_gate_tau: 0.7
+world_kv_condition_mode: gated
+world_kv_train_gate: all
+world_kv_num_inference_steps: 32
+world_kv_train_on_repeats: 8
+sea_raft_config_path: config/eval/spring-L.json
+sea_raft_checkpoint_path: .cache/sea_raft/model.safetensors
+
+_gradient_checkpointing: true
+gradient_checkpointing: false
+deepspeed: configs/zero1.json
+per_device_train_batch_size: 32
+gradient_accumulation_steps: 1
+max_steps: 60000
+bf16: true
+report_to: none
+output_dir: output/dexjoco
+save_dir: checkpoints/dexjoco

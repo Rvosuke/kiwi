@@ -1,0 +1,9 @@
+Generator Prompt
+
+{{INTERACTION DEFINITION}}
+
+Review the episode in chronological order and return the shortest non-overlapping intervals supported by the images. In a later tier, edit only the intervals from the preceding tier by retaining, shrinking, splitting, or removing them. Leave uncertain margins outside the intervals and base the decision on the images rather than the instruction.
+
+Return ordered intervals with temporal boundaries, a concise reason grounded in the images, and a confidence value. Return an empty list when the episode contains no supported key interaction.
+
+Return the result using the response schema supplied by the caller.

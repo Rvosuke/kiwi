@@ -1,0 +1,118 @@
+# RoboTwin clean50, 56 examples per GPU x 8 GPUs = batch 448.
+_gradient_checkpointing: false
+gradient_checkpointing: false
+vae_id: checkpoints/sana-600m-64ch
+noise_scheduler_id: checkpoints/sana-600m-64ch
+scheduler_id: checkpoints/sana-600m-64ch
+mllm_id: checkpoints/rynnbrain-2b
+diffusion_model_id: checkpoints/sana-600m-64ch
+deepspeed: configs/zero1.json
+norm_stats_path: configs/norm_stats.json
+modules_to_freeze:
+- vae
+modules_to_unfreeze:
+- model.mllm_backbone.model.visual
+- model.mllm_backbone.model.language_model
+- model.mllm_backbone.model.language_model.embed_tokens
+- model.world_expert
+- model.connector
+- model.action_expert
+connector_num_hidden_layers: 1
+vae_downsample_f: 32
+in_channels: 64
+num_metaqueries: 64
+metaquery_grad_only: false
+keyframe_loss_weight: 0.005
+keyframe_gate_tau: 0.7
+sea_raft_config_path: config/eval/spring-L.json
+sea_raft_checkpoint_path: .cache/sea_raft/model.safetensors
+target_image_size: 512
+primary_image_size: 256
+auxiliary_image_size: 256
+auxiliary_drop_thresh: 0.0
+learning_rate: 5.0e-05
+lr_scheduler_kwargs:
+  min_lr_rate: 0.1
+lr_scheduler_type: cosine_with_min_lr
+per_device_train_batch_size: 56
+gradient_accumulation_steps: 1
+bf16: true
+fp16: false
+tf32: true
+warmup_steps: 1000
+max_steps: 100000
+eval_on_start: false
+eval_strategy: 'no'
+seed: 42
+data_seed: 42
+eval_steps: 2000
+save_steps: 5000
+max_action_dim: 16
+max_state_dim: 16
+chunk_size: 32
+use_history_obs: true
+history_obs_step: 8
+action_condition_type: no_action_condition
+sample_num: 1
+num_inference_timesteps: 32
+num_target_vision_tokens: 0
+add_pos_embed: true
+max_seq_len: 1024
+noise_beta_alpha: 1.5
+noise_beta_beta: 1.0
+num_timestep_buckets: 1000
+noise_s: 0.999
+repeated_diffusion_steps: 16
+diffusion_model_cfg:
+  num_layers: 28
+  cross_attention_dim: 2048
+  input_embedding_dim: 1152
+  attention_head_dim: 32
+  num_attention_heads: 36
+  output_dim: 1152
+  interleave_self_attention: true
+  norm_type: norm
+  dropout: 0.0
+  final_dropout: false
+  positional_embeddings: null
+train_datasets: robotwin
+robotwin_variant: aloha-agilex_clean_50
+eval_dataset: robotwin
+dataset_root_dir: datasets/RoboTwin-LeRobot
+instruction_folder_path: configs/robotwin_seen_instruction.json
+training_mode: image_action_depth_flow
+unnorm_key: robotwin_all_eef
+output_dir: output/robotwin
+save_dir: checkpoints/robotwin
+save_part_checkpoints: false
+resume_from_checkpoint: null
+keyframe_head_enabled: true
+world_kv_condition_mode: gated
+world_kv_train_gate: all
+world_kv_num_inference_steps: 32
+world_kv_train_on_repeats: 8
+key_interval_sidecar_root: datasets/KIWI-labels/robotwin/sidecars
+depth_min_m: 0.1
+depth_max_m: 4.0
+save_total_limit: 5
+save_optimizer_state_only_for_latest_checkpoint: true
+dataloader_num_workers: 32
+logging_steps: 10
+world_kv_time_strategy: quantile_groups
+world_kv_solver: euler
+save_only_model: false
+optim: adamw_torch
+weight_decay: 1.0e-08
+adam_beta1: 0.9
+adam_beta2: 0.95
+adam_epsilon: 1.0e-08
+max_grad_norm: 1.0
+torch_compile: false
+full_determinism: false
+ddp_find_unused_parameters: false
+dataloader_drop_last: true
+dataloader_pin_memory: true
+dataloader_persistent_workers: true
+dataloader_prefetch_factor: null
+remove_unused_columns: false
+use_begin_frame_context: false

@@ -1,0 +1,8 @@
+accelerate
+diffusers
+numpy
+packaging
+psutil
+ninja
+PyYAML
+transformers

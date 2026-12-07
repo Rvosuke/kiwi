@@ -1,0 +1,7 @@
+Verifier Prompt
+
+{{INTERACTION DEFINITION}}
+
+Review each selected interval in its temporal context. Mark an interval as an issue when the images do not support it, its boundaries are inaccurate, or occlusion or sampling prevents a decision. Genuine events outside the selected intervals do not change this review. Budget compliance, subset membership, and interval consistency are decided elsewhere.
+
+Return the result using the response schema supplied by the caller.

@@ -1,0 +1,21 @@
+{
+  "dataset_root": "datasets/RoboTwin-LeRobot",
+  "variant": "aloha-agilex_clean_50",
+  "output_root": "runs/key_interval_labels",
+  "prompt_path": "prompts/key_interval_generator_en.txt",
+  "interaction_definition_path": "prompts/key_interval_interaction_definition_en.txt",
+  "camera": "cam_high",
+  "sampling_fps": 10,
+  "max_input_images": null,
+  "concurrency": 8,
+  "api_base_url": null,
+  "api_key_env": "OPENAI_API_KEY",
+  "model_env": "KIWI_LABEL_MODEL",
+  "request_timeout_second": 900,
+  "connect_timeout_second": 20,
+  "sdk_max_retries": 3,
+  "reasoning_effort": null,
+  "thinking": null,
+  "max_output_tokens": 16384,
+  "store": false
+}
