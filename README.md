@@ -46,4 +46,14 @@ See the [RoboTwin guide](experiments/robotwin/README.md) to load the policy and 
 
 ## Citation
 
-*KIWI: An Adaptive Robot Policy with Key-Interval World Imagination*. arXiv:2612.08995, 2026.
+```bibtex
+@misc{bai2026kiwi,
+      title={KIWI: An Adaptive Robot Policy with Key-Interval World Imagination},
+      author={Zeyang Bai and Kaichen Zhou and Xinhai Chang and Feng Chen and Nan Huang and Mengyu Wang and Fangneng Zhan},
+      year={2026},
+      eprint={2612.08995},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.08995},
+}
+```
