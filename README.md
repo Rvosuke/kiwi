@@ -4,6 +4,7 @@
 
 [![Project Page](https://img.shields.io/badge/Project-Page-2563eb?style=for-the-badge)](https://baizey.rvosuke.com/kiwi/)
 [![Downloads](https://img.shields.io/badge/Hugging_Face-Weights-f59e0b?style=for-the-badge)](https://huggingface.co/Rvosuke/KIWI)
+[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?style=for-the-badge)](https://arxiv.org/pdf/2612.08995)
 
 KIWI uses a Key-Interval Predictor to decide when its robot policy should call the World Expert during manipulation.
 
@@ -45,4 +46,4 @@ See the [RoboTwin guide](experiments/robotwin/README.md) to load the policy and 
 
 ## Citation
 
-*KIWI: An Adaptive Robot Policy with Key-Interval World Imagination*. Manuscript link and BibTeX forthcoming.
+*KIWI: An Adaptive Robot Policy with Key-Interval World Imagination*. arXiv:2612.08995, 2026.
