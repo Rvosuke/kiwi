@@ -44,6 +44,10 @@ For DexJoCo, see the [training guide](experiments/dexjoco/README.md).
 
 See the [RoboTwin guide](experiments/robotwin/README.md) to load the policy and connect it to the simulator.
 
+## License
+
+The original KIWI code is released under the [MIT License](LICENSE). Third-party components retain their respective license terms and notices.
+
 ## Citation
 
 ```bibtex
